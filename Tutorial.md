@@ -26,6 +26,10 @@ metrice = "euclidean"; //("cosine")
 
 cluster* myCluster;
 myCluster = new cluster(status, numClusters, initAlgo, assignAlgo, updateAlgo, metrice);
+if(status != SUCCESS){
+  printError(status);
+  return;
+}
 ```
 
 * Step 3: Train model and perform clustering
