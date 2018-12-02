@@ -17,20 +17,23 @@ for(i = 0; i < n; i++){
 }
 ```
 
-* Step 2: Pick a model - Header files: model.h and lshEuclidean.h or lshCosin.h or hypercubeEuclidean.h or hypercubeCosin.h
+* Step 2: Create the clustering model - Header file: cluster.h
 ```
-model* myModel;
-myModel = new lshEuclidean();
-```
-or you can pick your favorable hyperparameters
-```
-int l = 7, coefficient = 0.2, k = 9, w = 200;
-myMode = new lshEuclidean(coefficient, l, k, w);
+initAlgo = "random"; // ("k-means++)
+assignAlgo = "lloyd"; // ("range-lsh", "range-hypercube")
+updateAlgo = "k-means"; // ("pam-lloyd")
+metrice = "euclidean"; //("cosine")
+
+cluster* myCluster;
+myCluster = new cluster(status, numClusters, initAlgo, assignAlgo, updateAlgo, metrice);
 ```
 
-* Step 3: Train model with the data ponts
+* Step 3: Train model and perform clustering
 ```
-myModel->fit(dataPoints, status);
+vector<Item> clusters;
+vector<int> clustersSize;
+
+myCluster->fit(clusters, clustersSize, status);
 if(status != SUCCESS){
   printError(status);
   delete myModel
@@ -38,57 +41,42 @@ if(status != SUCCESS){
 }
 ```
 
-* Step 4: Find radius and nearest neighbors for a query point
+* Step 4: Print centroids and their size - Header file: experiment/emperimentHelpers.h
 ```
-vector<double> queryComponents;
-for(i = 0; i < dim; i++)
-  queryComponents.push_back(i + 13);
-  
-Item query(queryComponents, status);
+writeClusters(cout, clusters, clustersSize, updateAlgo, numClusters, status);
 if(status != SUCCESS){
   printError(status);
-  delete myModel
-  return;
+  delete myCluster;
+  return -1;
 }
+```
 
-int radius;
-list<double> neighborsDistances;
-list<Item> neighbors;
-double nearestDistance;
-Item nearestNeighbor;
+* Step 5: Evaluate clustering via silhouette 
+```
+vector<double> silhouetteArray;
+int i;
+int silhouetteArraySize;
 
-/* Find radius */
-myModel->radiusNeighbors(query, radius, neighbors, neighborsDistances, status);
+myCluster->getSilhouette(silhouetteArray, status);
 if(status != SUCCESS){
   printError(status);
-  delete myModel
-  return;
+  delete myCluster;
+  return -1;
 }
 
-/* Find nearest neighbor */
-myModel->nNeighbor(query, nearestNeighbor, nearestDistance, status);
-if(status != SUCCESS){
-  printError(status);
-  delete myModel
-  return;
-}
+cout << "Cluster:$ Silhouette: [";   
+silhouetteArraySize = silhouetteArray.size();
+
+/* Print silhouette results */
+for(i = 0; i < silhouetteArraySize; i++){
+  cout << silhouetteArray[i];
+
+  if(i != silhouetteArraySize - 1)
+    cout << ",";
+} // End for
+
+cout << "]\n";
 ```
 
-* Step 5: Print neighbors - See item.h for more accessors 
-```
-list<Item>::iterator iter;
-list<double>::iterator distances = neighborsDistances.begin(); 
-
-for(iter = neighbors.begin(); iter != neighbors.end(); iter++){
-  cout << Neighbor id: << iter->getId();
-  cout << Neighbor dist: << *distances << "\n";
-  
-  distances++;
-}
-
-cout << Nearest neighbor id: << nearestNeighbor.getId();
-cout << Nearest neighbor dist: << nearestDistance << "\n";
-```
-
-* Step 6: Compilation - Take a look in the experiments makefiles 
+* Step 6: Compilation - Take a look in the experiment makefile
 
