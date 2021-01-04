@@ -1,4 +1,4 @@
-* Step 1: Create the data points - Header files: item.h, utils.h
+* Step 1: Build "random" vectors. Header files: item.h and utils.h
 ```
 list<Item> dataPoints;
 errorCode status; // Keep errors
@@ -17,7 +17,7 @@ for(i = 0; i < n; i++){
 }
 ```
 
-* Step 2: Create the clustering model - Header file: cluster.h
+* Step 2: Initialize the clustering object - Header file: cluster.h
 ```
 initAlgo = "random"; // ("k-means++)
 assignAlgo = "lloyd"; // ("range-lsh", "range-hypercube")
@@ -32,7 +32,7 @@ if(status != SUCCESS){
 }
 ```
 
-* Step 3: Train model and perform clustering
+* Step 3: Fitt the model and perform clustering
 ```
 vector<Item> clusters;
 vector<int> clustersSize;
@@ -82,5 +82,5 @@ for(i = 0; i < silhouetteArraySize; i++){
 cout << "]\n";
 ```
 
-* Step 6: Compilation - Take a look in the experiment makefile
+* Step 6: Compilation - Take a look in the experiments makefile
 
