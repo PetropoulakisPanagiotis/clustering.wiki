@@ -82,5 +82,5 @@ for(i = 0; i < silhouetteArraySize; i++){
 cout << "]\n";
 ```
 
-* Step 6: Compilation - Take a look in the experiments makefile
+* Step 6: Compilation. Take a look in the experiments makefile
 
