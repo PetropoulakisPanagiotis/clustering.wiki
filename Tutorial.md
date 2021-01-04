@@ -17,7 +17,7 @@ for(i = 0; i < n; i++){
 }
 ```
 
-* Step 2: Initialize the clustering object - Header file: cluster.h
+* Step 2: Initialize a clustering object. Header file: cluster.h
 ```
 initAlgo = "random"; // ("k-means++)
 assignAlgo = "lloyd"; // ("range-lsh", "range-hypercube")
@@ -45,7 +45,7 @@ if(status != SUCCESS){
 }
 ```
 
-* Step 4: Print centroids and their size - Header file: experiment/emperimentHelpers.h
+* Step 4: Print centroids. Header file: experiment/emperimentHelpers.h
 ```
 writeClusters(cout, clusters, clustersSize, updateAlgo, numClusters, status);
 if(status != SUCCESS){
